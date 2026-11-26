@@ -81,8 +81,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     initialize()
-    server = ThreadingHTTPServer(("127.0.0.1", 8000), Handler)
-    print("\u0414\u043d\u0435\u0432\u043d\u0438\u043a \u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d: http://127.0.0.1:8000")
+    server = ThreadingHTTPServer(("0.0.0.0", 8000), Handler)
+    print("Diary listening on port 8000. Use this computer's LAN IP from other devices.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
