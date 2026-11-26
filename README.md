@@ -1,11 +1,24 @@
 # Isatai School Diary
 
-A small school diary with a weekly lesson schedule and homework list. The Python server stores data in SQLite (`diary.sqlite3`).
+A school diary with a weekly lesson schedule and homework list. The React
+frontend talks to a Flask API, and entries are stored in SQLite
+(`diary.sqlite3`).
 
-## Run
+## Requirements
 
-1. Install Python 3.10 or later.
-2. From this folder, run `python server.py`.
-3. Open http://127.0.0.1:8000 in your browser.
+- Python 3.10 or later
+- Node.js 20 or later and npm
 
-Stop the server with Ctrl+C. The database is created automatically.
+## Development
+
+1. Install the backend dependency: `python -m pip install -r requirements.txt`.
+2. Start the API: `python app.py`.
+3. In a separate terminal, install frontend dependencies and start Vite:
+   `cd frontend && npm install && npm run dev`.
+4. Open the Vite URL shown in the terminal (usually http://127.0.0.1:5173).
+
+## Production
+
+Build the React app with `npm --prefix frontend install` and
+`npm --prefix frontend run build`, then run `python app.py` and open
+http://127.0.0.1:8000. The database is created automatically.
