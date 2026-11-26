@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
 import sqlite3
+from datetime import date
 
 ROOT = Path(__file__).resolve().parent
 DB = ROOT / "diary.sqlite3"
@@ -35,9 +36,17 @@ def valid_state(payload):
         if not isinstance(item, dict):
             raise ValueError("Invalid task")
         text = str(item.get("text", "")).strip()[:100]
+        due = item.get("due", "")
+        if not isinstance(due, str):
+            raise ValueError("Invalid task due date")
+        if due:
+            try:
+                date.fromisoformat(due)
+            except ValueError as exc:
+                raise ValueError("Invalid task due date") from exc
         if not text:
             raise ValueError("Task text is required")
-        tasks.append({"text": text, "done": bool(item.get("done", False))})
+        tasks.append({"text": text, "done": bool(item.get("done", False)), "due": due})
     return {"lessons": lessons, "tasks": tasks}
 
 class Handler(SimpleHTTPRequestHandler):
