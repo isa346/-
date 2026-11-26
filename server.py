@@ -59,6 +59,10 @@ class Handler(SimpleHTTPRequestHandler):
                 payload = conn.execute("SELECT payload FROM diary_state WHERE id = 1").fetchone()[0]
             self.send_json(200, json.loads(payload))
         else:
+            path = self.path.split("?", 1)[0]
+            if path in {"/diary.sqlite3", "/server.py", "/README.md", "/.gitignore"} or path.startswith("/.git/"):
+                self.send_error(404)
+                return
             super().do_GET()
 
     def do_PUT(self):
